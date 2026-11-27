@@ -291,7 +291,18 @@ export async function boot(onToast: (kind: string, message: string) => void) {
   await on("emergency", () => setState({ capture: null }));
 
   try {
-    const b = await api.bootstrap();
+    // The webview can load before the backend finished its setup; in that
+    // case commands answer "state not managed". Retry for a few seconds.
+    let b!: Awaited<ReturnType<typeof api.bootstrap>>;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        b = await api.bootstrap();
+        break;
+      } catch (e) {
+        if (attempt >= 80 || !errorCode(e).includes("not managed")) throw e;
+        await new Promise((r) => setTimeout(r, 100));
+      }
+    }
     setState({
       ready: true,
       data: b.data,
