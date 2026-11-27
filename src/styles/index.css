@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens are runtime CSS variables so theme and accent can change
+   instantly. Tailwind utilities point at them (bg-panel, text-fg-2, ...). */
+@theme inline {
+  --font-sans: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --color-bg: var(--c-bg);
+  --color-titlebar: var(--c-titlebar);
+  --color-panel: var(--c-panel);
+  --color-panel-2: var(--c-panel-2);
+  --color-hover: var(--c-hover);
+  --color-line: var(--c-line);
+  --color-line-2: var(--c-line-2);
+  --color-fg: var(--c-fg);
+  --color-fg-2: var(--c-fg-2);
+  --color-fg-3: var(--c-fg-3);
+  --color-accent: var(--c-accent);
+  --color-accent-fg: var(--c-accent-fg);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-danger: var(--c-danger);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root,
+.dark {
+  --c-bg: #111113;
+  --c-titlebar: #111113;
+  --c-panel: #19191c;
+  --c-panel-2: #202024;
+  --c-hover: #242428;
+  --c-line: #26262b;
+  --c-line-2: #34343a;
+  --c-fg: #ececef;
+  --c-fg-2: #a3a3ab;
+  --c-fg-3: #6e6e77;
+  --c-accent: #9d8cf2;
+  --c-accent-fg: #111113;
+  --c-success: #5fd08a;
+  --c-warning: #f2b95b;
+  --c-danger: #f27272;
+  color-scheme: dark;
+}
+
+.light {
+  --c-bg: #f6f6f7;
+  --c-titlebar: #f6f6f7;
+  --c-panel: #ffffff;
+  --c-panel-2: #f3f3f5;
+  --c-hover: #ececef;
+  --c-line: #e5e5e9;
+  --c-line-2: #d5d5db;
+  --c-fg: #17171a;
+  --c-fg-2: #55555e;
+  --c-fg-3: #8b8b94;
+  --c-success: #1f9d55;
+  --c-warning: #b7791f;
+  --c-danger: #d64545;
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-fg);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  overflow: hidden;
+}
+
+input,
+textarea,
+[contenteditable="true"] {
+  user-select: text;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--c-accent) 35%, transparent);
+}
+
+/* Thin, unobtrusive scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-line-2) transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--c-line-2);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--c-accent) 70%, transparent);
+  outline-offset: 2px;
+}
+
+button {
+  cursor: default;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes nx-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.nx-pulse {
+  animation: nx-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-pulse {
+    animation: none;
+  }
+}
+
+@keyframes nx-ripple {
+  from {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
+}
